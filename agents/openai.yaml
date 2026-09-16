@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend"
+  short_description: "Build distinctive, image-first product interfaces"
+  default_prompt: "Use $frontend to design and build this interface with the appropriate visual workflow."
