@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: "Always read anytime you're making any UI Adam will see, whether that's a one-off HTML file or a tool he's building. Any visual artifact at all."
+description: "Always read anytime you're making any UI the user will see, whether that's a one-off HTML file or a tool they're building. Any visual artifact at all."
 ---
 
 # Frontend
@@ -9,7 +9,7 @@ Read the brief, audience, brand, app, dependencies, assets, and user workflow be
 
 ## Workflow
 
-Choose the direction yourself and keep going without waiting for Adam's approval. For a quick one-off, build one version. When the choice is something Adam will care about, make distinct alternatives and show them together. Use UI reference images (generated or from the web) when they help.
+Choose the direction yourself and keep going without waiting for the user's approval. For a quick one-off, build one version. When the choice is something the user will care about, make distinct alternatives and show them together. Use UI reference images (generated or from the web) when they help.
 
 ## Build
 

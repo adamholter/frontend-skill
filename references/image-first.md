@@ -9,7 +9,7 @@ Use image generation to decide the visual result before code invents it.
 1. Capture the product, audience, screen, platform, brand constraints, and current UI when one exists.
 2. Generate several complete UI reference images, usually three. Make them structurally distinct, not color swaps.
 3. Reject generic, illegible, over-carded, unrelated, editorial, brutalist, or over-dense directions.
-4. Present the references and wait for Adam to choose. Do not implement until he chooses or redirects.
+4. Present the references and wait for the user to choose. Do not implement until they choose or redirect.
 
 ### FULL BUILD
 

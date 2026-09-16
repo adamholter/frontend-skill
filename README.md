@@ -40,7 +40,7 @@ If that folder already exists, move or remove it first.
 
 ## Notes
 
-This is Adam Holter's current personal frontend skill. A few instructions refer to Adam by name because the public version intentionally matches the skill he uses.
+This is an opinionated frontend skill. Adapt its defaults when the product or user calls for another direction.
 
 ## License
 

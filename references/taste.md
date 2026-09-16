@@ -1,6 +1,6 @@
 # Frontend Taste
 
-Apply these defaults unless the product or Adam explicitly calls for another direction.
+Apply these defaults unless the product or the user explicitly calls for another direction.
 
 ## Stance
 
