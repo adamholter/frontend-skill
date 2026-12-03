@@ -11,7 +11,7 @@ An agent skill for building UI that reads your past design feedback first, so yo
 Paste this into an agent that can run commands, like Claude Code or Codex.
 
 ```
-Install the frontend skill from https://github.com/adamholter/frontend-skill and set it up for me. Clone it into your skills folder as "frontend" (~/.claude/skills/frontend for Claude Code, ~/.codex/skills/frontend for Codex). If that folder already exists, rename it to frontend.backup first. Then follow SETUP.md inside it to build my design feedback library from my own past chats, and tell me what you learned about my taste.
+Install the frontend skill from https://github.com/adamholter/frontend-skill and set it up for me. Clone it into your skills folder as "frontend" (~/.claude/skills/frontend for Claude Code, ~/.codex/skills/frontend for Codex). If that folder already exists, move it out of the skills folder to ~/frontend-skill.backup first. Then follow SETUP.md inside it to build my design feedback library from my own past chats, and tell me what you learned about my taste.
 ```
 
 ## What it does
@@ -21,7 +21,7 @@ Install the frontend skill from https://github.com/adamholter/frontend-skill and
 - It keeps copy short, uses real images and keeps motion small.
 - It isn't done until screenshots at 1440, 1024, 768 and 390 wide pass.
 
-The defaults are my taste. Once your library has 30 notes, setup writes a `TASTE.md` that replaces my fonts and pet peeves with yours.
+The defaults are my taste. Once your library has 30 notes, setup writes a `TASTE.md` with yours, and yours wins wherever the two disagree.
 
 ## How setup works
 
@@ -32,7 +32,7 @@ The defaults are my taste. Once your library has 30 notes, setup writes a `TASTE
 
 ## Privacy and cost
 
-Collection runs on your machine and sends nothing. Extraction sends the filtered messages to the model behind your own Claude Code or Codex login and counts against that plan. API keys are hidden from it unless you pass `--use-api-key`. Git ignores `feedback/`, `TASTE.md` and `work/`, so pulling updates leaves your notes alone.
+Collection runs on your machine and sends nothing. Extraction sends the filtered messages to the model behind your own Claude Code or Codex login and counts against that plan. That model gets no tools, and API keys are hidden from it unless you pass `--use-api-key`. Git ignores `feedback/`, `TASTE.md` and `work/`, so pulling updates leaves your notes alone.
 
 ## Search your notes
 

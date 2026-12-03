@@ -6,11 +6,11 @@ You are the user's agent. Run this once to turn their own past chats into the de
 
     python3 scripts/collect.py
 
-This reads Claude Code and Codex history on this machine and keeps messages that could be about design. It sends nothing anywhere.
+This reads Claude Code and Codex history on this machine and keeps messages that could be about design. It sends nothing anywhere. A word filter does the keeping. If the history is small, or something the user clearly said is missing later, rerun with `--all`.
 
 Add anything else the user points you to: `--chatgpt conversations.json` for a ChatGPT data export, `--text notes.md` for notes, `--jsonl file.jsonl` for `{"date", "text"}` lines. For another tool's history, convert the user's own messages to that JSONL shape and pass it in.
 
-Tell the user how many messages and batches it found.
+Tell the user how many messages and batches it found. If it says there is nothing new, stop here.
 
 ## 2. Extract
 
@@ -33,13 +33,18 @@ It keeps an entry only if the quote appears word for word in a collected message
 ## 4. Check
 
     python3 scripts/find.py --stats
-    python3 scripts/find.py --limit 30 --full
+    python3 scripts/find.py --limit 100 --full
 
-Remove entries that are not design feedback or were not written by the user with `python3 scripts/add.py --drop id1,id2`.
+Read them all when there are under 100, otherwise spot check. Remove entries that are not design feedback or were not written by the user with `python3 scripts/add.py --drop id1,id2`.
 
 ## 5. Make the taste theirs
 
-With 30 entries or more, write `TASTE.md` in this folder with two sections, "Fonts" and "Corrections I make most", in the user's voice. Build them only from the library: query `--char typography` for fonts, and `--sentiment dislike,remove --general` for corrections. Keep a correction when it shows up more than once or is stated as a rule. With fewer entries, skip this file and keep the defaults in `SKILL.md`.
+With 30 entries or more, write `TASTE.md` in this folder in the user's voice. It records what the user's library adds to or contradicts in `SKILL.md`; the defaults stay in force wherever it is silent. Use two sections:
+
+- "Fonts": run `python3 scripts/find.py --grep "font|typeface|serif|sans|geist|inter|arial|helvetica" --limit 100`. Name a typeface only if the library does. Keep every "never use" as written.
+- "Corrections I make most": run `python3 scripts/find.py --sentiment dislike,remove --limit 200`. Include a complaint that shows up more than once, or one said as a standing rule ("never", "always", "stop").
+
+Where the library likes something `SKILL.md` bans, say so plainly in `TASTE.md`. With fewer than 30 entries, skip this file.
 
 ## 6. Finish
 

@@ -7,7 +7,7 @@
 An entry is kept only if its quote appears word for word in a collected message, it holds no email, key or phone
 number, and it is not a repeat. Batches without output stay unread and come back on the next collect.
 """
-import argparse, collections, datetime, json, pathlib, sys
+import argparse, collections, datetime, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from common import LIB, STATE, SURFACE, CHAR, SENT, PRIVATE, digest, latest_run, load_jsonl, load_state, norm, write_atomic
 
@@ -48,23 +48,55 @@ class Index:
                 return True
         return False
 
+SAME = {'\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"'}
+
+def fold(s):
+    """Lowercase, one kind of quote mark, single spaces. Also returns where each folded character came from."""
+    out, at = [], []
+    for i, c in enumerate(s):
+        c = ' ' if c.isspace() else SAME.get(c, c).lower()
+        if c == ' ' and (not out or out[-1] == ' '):
+            continue
+        for x in c:
+            out.append(x)
+            at.append(i)
+    return ''.join(out), at
+
+def original(quote, text):
+    """The stretch of the message that matches the quote, or None. Nothing the model adds or changes survives."""
+    q = fold(quote)[0].strip().strip('"').rstrip(' .!?,;:')
+    t, at = fold(text)
+    start = t.find(q) if q else -1
+    if start < 0:
+        return None
+    end = at[start + len(q) - 1] + 1
+    while end < len(text) and text[end] in '.!?':
+        end += 1
+    return ' '.join(text[at[start]:end].split())
+
+def plain(value, limit):
+    """A model wrote this, and an agent will read it later: one short line, with no links or code."""
+    s = ' '.join(''.join(c for c in str(value or '') if c.isprintable() or c.isspace()).split())
+    return '' if re.search(r'https?://|`|\$\(|<[a-z/!]', s, re.I) else s[:limit]
+
 def check(o, batch):
     if not isinstance(o, dict):
         return None, 'not an entry'
-    q = str(o.get('quote') or '').strip().strip('"')
-    if len(q.split()) < 3:
+    said = str(o.get('quote') or '').strip()
+    if len(said.split()) < 3:
         return None, 'too short'
-    hits = [m for m in batch if norm(q) in norm(m['text'])]  # trust the words over the message number
+    hits = [(h, original(said, h['text'])) for h in batch]
+    hits = [(h, s) for h, s in hits if s]  # trust the words over the message number
     if not hits:
         return None, 'quote not in any message'
-    m = next((h for h in hits if str(h['i']) == str(o.get('i'))), hits[0])
+    m, q = next((x for x in hits if str(x[0]['i']) == str(o.get('i'))), hits[0])
     as_list = lambda v: v if isinstance(v, list) else [v]
-    e = dict(date=m['date'], quote=q, context=str(o.get('context') or '').strip(), rule=str(o.get('rule') or '').strip(),
+    e = dict(date=m['date'], quote=q, context=plain(o.get('context'), 220), rule=plain(o.get('rule'), 160),
              surface=[s for s in as_list(o.get('surface')) if s in SURFACE][:2] or ['any'],
              characteristic=[c for c in as_list(o.get('characteristic')) if c in CHAR][:3] or ['overall'],
              sentiment=o.get('sentiment') if o.get('sentiment') in SENT else 'prefer',
              reach='product' if o.get('reach') == 'product' else 'general',
-             product=str(o.get('product') or '').strip()[:40], source=m['source'], ref=m.get('label') or '')
+             product=plain(o.get('product'), 40), source=m['source'], ref=plain(m.get('label'), 80))
     if PRIVATE.search(json.dumps(e)):
         return None, 'private detail'
     e['id'] = digest(e['date'] + q)[:8]

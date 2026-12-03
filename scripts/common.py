@@ -16,7 +16,8 @@ spacing|padding|margins?|gaps?|white ?space|align\w*|cent(?:er|re)(?:ed|ing)?|cr
 button|buttons|icons?|logos?|favicon|pills?|badges?|chips?|cards?|modals?|pop ?ups?|popovers?|tooltips?|drop ?downs?|menus?|sidebars?|side bar|nav\w*|header|footer|hero|banner|tabs?|toggle|slider|carousel|
 scroll\w*|hover\w*|click\w*|tap\w*|swip\w*|drag\w*|animat\w*|transitions?|parallax|shader\w*|mobile|responsive|desktop|screens?|page|pages|landing|homepage|website|web ?site|dashboard|app|widget|heading\w*|subtitle|subhead\w*|
 eyebrow|rounded|corners?|borders?|shadows?|glow\w*|glass\w*|emojis?|illustrations?|cut ?off|overlap\w*|truncat\w*|wrap\w*|text box|textbox|input|composer|look(?:s|ing)?|legib\w*|readab\w*|hard to read|too (?:big|small|much|wide|tall|long|bright|dark)|bigger|smaller|wider|thinner|bolder|
-get rid of|remove|take out|hide|unnecessary|confus\w*|intuitive|empty state|skeleton|loading|table|charts?|graphs?|legend|axis|css|tailwind|shadcn)\b""".replace('\n', ''), re.I)
+get rid of|remove|take out|hide|unnecessary|confus\w*|intuitive|empty state|skeleton|loading|table|charts?|graphs?|legend|axis|css|tailwind|shadcn|
+helvetica|arial|inter|geist|roboto|comic sans|sans|garamond|monospace|italic|bold|uppercase|lowercase|all caps|purple|violet|beige|pastel|neon|headlines?|titles?|tiny|loud|styl\w*|visual\w*)\b""".replace('\n', ''), re.I)
 
 # Entries that contain any of these are dropped.
 PRIVATE = re.compile(r'[\w.+-]+@[\w-]+\.\w+|\b(sk|ghp|gho|xox[abp])[-_][A-Za-z0-9_-]{8,}|\bAKIA[0-9A-Z]{16}\b|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b')

@@ -6,6 +6,7 @@
   collect.py --text notes.md                  plus any text file (blank lines separate notes)
   collect.py --jsonl messages.jsonl           plus lines of {"date": "...", "text": "..."}
   collect.py --since 2026-01-01               only newer messages
+  collect.py --all                            skip the design word filter and read everything
   collect.py --count                          print the numbers and write nothing
 
 Writes batches to work/run-<time>/batches/. Messages already merged by add.py are skipped.
@@ -24,6 +25,7 @@ ap.add_argument('--no-claude', action='store_true')
 ap.add_argument('--no-codex', action='store_true')
 ap.add_argument('--batch', type=int, default=20)
 ap.add_argument('--count', action='store_true')
+ap.add_argument('--all', action='store_true', help='keep every message, not only ones with design words')
 a = ap.parse_args()
 HOME = pathlib.Path(a.home).expanduser()
 notes = []
@@ -156,11 +158,12 @@ def chatgpt(path):
                 yield dict(source='chatgpt', date=stamp(m.get('create_time') or convo.get('create_time')), label=(convo.get('title') or '')[:60], context=before[-450:], text=t)
 
 def text_file(path):
+    # notes you hand over yourself skip the word filter
     p = pathlib.Path(path)
     when = stamp(p.stat().st_mtime)
     for block in re.split(r'\n\s*\n', p.read_text(encoding='utf-8', errors='ignore')):
         if block.strip():
-            yield dict(source='file', date=when, label=p.name, context='', text=block.strip())
+            yield dict(source='file', date=when, label=p.name, context='', text=block.strip(), chosen=True)
 
 def jsonl_file(path):
     p = pathlib.Path(path)
@@ -173,16 +176,24 @@ sources += [('ChatGPT', chatgpt(p)) for p in a.chatgpt] + [('file', text_file(p)
 
 seen = set(load_state()['seen'])
 read, kept, picked = collections.Counter(), collections.Counter(), {}
+unrelated, known = 0, 0
 for name, messages in sources:
     for m in messages:
         read[name] += 1
+        chosen = m.pop('chosen', False)
         m['text'] = clean(m['text'])
         m['date'] = str(m['date'] or '')[:10]
         t = m['text']
-        if m['date'] < a.since or len(t.split()) < 4 or len(t) > 12000 or agent_written(t) or not could_be_design(t):
+        if m['date'] < a.since or len(t.split()) < 3 or len(t) > 12000 or agent_written(t):
+            continue
+        if not (a.all or chosen or could_be_design(t)):
+            unrelated += 1
             continue
         key = digest(t)
-        if key in seen or key in picked:
+        if key in seen:
+            known += 1
+            continue
+        if key in picked:
             continue
         picked[key] = m
         kept[name] += 1
@@ -190,12 +201,20 @@ for name, messages in sources:
 msgs = sorted(picked.values(), key=lambda m: m['date'], reverse=True)  # newest first, so a partial run covers recent taste
 batches = [msgs[i:i + a.batch] for i in range(0, len(msgs), a.batch)]
 for name in dict.fromkeys(n for n, _ in sources):
-    print(f'{name}: {read[name]} messages read, {kept[name]} could be about design')
+    print(f'{name}: {read[name]} messages read, {kept[name]} new to extract')
 for n in notes:
     print(n)
 chars = sum(len(m['text'][:3500]) + len(m['context']) for m in msgs)
-print(f'{len(msgs)} messages in {len(batches)} batches, roughly {chars // 4000}k tokens of reading')
-if a.count or not batches:
+if unrelated:
+    print(f'{unrelated} messages had no design words and were skipped. --all includes them.')
+if known:
+    print(f'{known} messages were already read in an earlier run.')
+if not batches:
+    print('Nothing new to read. Stop here: the library is up to date.')
+    sys.exit(0)
+size = f'{chars // 4000}k' if chars >= 4000 else 'under 1k'
+print(f'{len(msgs)} messages in {len(batches)} batches, {size} tokens of reading')
+if a.count:
     sys.exit(0)
 run = WORK / ('run-' + datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f'))
 (run / 'batches').mkdir(parents=True)

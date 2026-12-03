@@ -43,11 +43,16 @@ def parse(s):
     return json.loads(s[s.index('['):s.rindex(']') + 1])
 
 def environment(use_api_key):
-    env = {k: v for k, v in os.environ.items() if not k.startswith('CLAUDE_CODE') and k != 'CLAUDECODE'}
+    # drop the markers of a surrounding Claude Code session, keep what signs you in
+    keep = {'CLAUDE_CODE_OAUTH_TOKEN'} | ({'CLAUDE_CODE_USE_BEDROCK', 'CLAUDE_CODE_USE_VERTEX', 'CLAUDE_CODE_USE_FOUNDRY'} if use_api_key else set())
+    env = {k: v for k, v in os.environ.items() if k in keep or (not k.startswith('CLAUDE_CODE') and k != 'CLAUDECODE')}
     if not use_api_key:
         for k in ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'OPENAI_API_KEY', 'CODEX_API_KEY'):
             env.pop(k, None)
     return env
+
+CODEX_OFF = ('shell_tool', 'unified_exec', 'shell_snapshot', 'view_image', 'apps', 'plugins', 'remote_plugin', 'hooks', 'memories', 'multi_agent',
+             'browser_use', 'browser_use_external', 'in_app_browser', 'computer_use', 'image_generation', 'goals', 'tool_suggest', 'skill_search', 'code_mode_host')
 
 def run_claude(binary, model, batch, env, cwd):
     cmd = [binary, '-p', '--model', model or 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence', '--system-prompt', RULES, '--output-format', 'json']
@@ -59,7 +64,10 @@ def run_claude(binary, model, batch, env, cwd):
 
 def run_codex(binary, model, batch, env, cwd):
     last = pathlib.Path(cwd) / f'last-{os.urandom(4).hex()}.txt'
-    cmd = [binary, 'exec', '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral', '-o', str(last)] + (['-m', model] if model else []) + ['-']
+    cmd = [binary, 'exec', '--skip-git-repo-check', '--sandbox', 'read-only', '--ephemeral', '--ignore-user-config', '--ignore-rules', '-o', str(last)]
+    for feature in CODEX_OFF:  # the messages are untrusted text, so the model reading them gets no tools
+        cmd += ['-c', f'features.{feature}=false']
+    cmd += ['-c', 'web_search="disabled"'] + (['-m', model] if model else []) + ['-']
     r = subprocess.run(cmd, input=RULES + '\n\nDo not use any tools. Reply with the array.\n\n' + prompt_for(batch), capture_output=True, text=True, timeout=600, env=env, cwd=cwd)
     if r.returncode or not last.exists():
         raise RuntimeError((r.stderr or r.stdout)[-300:])
