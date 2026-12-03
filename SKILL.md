@@ -44,17 +44,31 @@ Use simple black and white when I ask for it or when the product already has tha
 
 Before building, pick one theme from the subject and give it a motif, then turn that motif into reusable brand elements, such as icons, backgrounds, shapes and motion, and keep building from them as the product grows. The theme overrides the color bans below.
 
+Give each new project its own first screen. A headline on the left with a picture on the right is your habit, so see what this subject suggests before settling on it.
+
 Choose readable type, clear hierarchy, consistent tokens, and deliberate spacing. Cards, centered layouts, bold color, and motion are fine when they serve the product. Match the interaction model to the product, and never swap a static mockup in for requested behavior.
 
 Each product gets one button pair, one card style, one radius scale, one link look, boxes at most two deep. Left and right content edges match.
 
 No neon or outer glows, pure black, oversaturated accents, violet or lavender, gradient headlines, or custom cursors. Build hierarchy with weight and color, not oversized headings. No three identical feature cards in a row, decorative grids, or dividers above and below every row.
 
+## Design log
+
+For a new design, check how recent ones opened so yours doesn't repeat them, and record yours once it's planned. It's part of this skill, so use it even when a task limits you to one folder. Run these from this folder:
+
+    python3 scripts/design_log.py
+    python3 scripts/design_log.py add "Name" "how the first screen is composed" "fonts"
+    python3 scripts/design_log.py compare ID /full/path/to/desktop.png
+
+The last command puts your first screen beside recent ones. If yours looks like one of them repainted, rework the first screen and leave the rest.
+
 ## Fonts
 
 A font that looks like the model's first guess is worse than a plain one. In an existing product, use its fonts.
 
 Good starting points: Geist first. DM Sans or SF Pro Display for body text. Excalifont for hand-drawn accents, never body text. Newsreader, EB Garamond or Libre Caslon Text when a serif is needed.
+
+Geist is welcome. Just weigh it against the subject instead of using it every time.
 
 Keep out: Comic Sans, Inter as a default, any unnamed default sans, Syne, Fraunces, Source Serif 4, Oxanium, editorial serifs, and monospace in consumer apps.
 
