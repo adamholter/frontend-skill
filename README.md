@@ -2,9 +2,9 @@
 
 An agent skill for building UI that reads your past design feedback first, so you never give the same note twice.
 
-[![A first draft getting fixed, one real design note at a time](demo/demo.gif)](https://github.com/adamholter/frontend-skill/releases/latest/download/frontend-skill-demo.mp4)
+[![The same first draft turning into a bakery, a zoo and a hot sauce brand](demo/demo.gif)](https://github.com/adamholter/frontend-skill/releases/latest/download/frontend-skill-demo.mp4)
 
-[Watch the full 49 second demo](https://github.com/adamholter/frontend-skill/releases/latest/download/frontend-skill-demo.mp4)
+[Watch the full 39 second demo](https://github.com/adamholter/frontend-skill/releases/latest/download/frontend-skill-demo.mp4)
 
 ## Set it up
 
