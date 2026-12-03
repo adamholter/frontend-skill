@@ -16,6 +16,7 @@ Install the frontend skill from https://github.com/adamholter/frontend-skill and
 
 ## What it does
 
+- It picks a theme and a motif from the subject and builds reusable brand elements from them, so two projects don't come out looking alike. Plain black and white is only for when you ask or the product already looks that way.
 - Before designing, your agent searches your own design notes by screen, topic and verdict. Anything you disliked or asked to remove becomes a requirement.
 - It checks the mistakes I correct most, like cut-off text, scroll boxes, sideways scroll on phones, overlapping buttons and extra Save buttons.
 - It keeps copy short, uses real images and keeps motion small.

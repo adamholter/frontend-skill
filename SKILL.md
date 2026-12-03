@@ -40,6 +40,10 @@ Build every state a user might reach. Use stable grids, aspect ratios, min and m
 
 ## Design
 
+Use simple black and white when I ask for it or when the product already has that look. Otherwise, come up with a palette for this project and make it unique.
+
+Before building, pick one theme from the subject and give it a motif, then turn that motif into reusable brand elements, such as icons, backgrounds, shapes and motion, and keep building from them as the product grows. The theme overrides the color bans below.
+
 Choose readable type, clear hierarchy, consistent tokens, and deliberate spacing. Cards, centered layouts, bold color, and motion are fine when they serve the product. Match the interaction model to the product, and never swap a static mockup in for requested behavior.
 
 Each product gets one button pair, one card style, one radius scale, one link look, boxes at most two deep. Left and right content edges match.
@@ -48,7 +52,7 @@ No neon or outer glows, pure black, oversaturated accents, violet or lavender, g
 
 ## Fonts
 
-My default is sans-serif on a light, mostly black and white page. Use serif only when the project calls for it. A font that looks like the model's first guess is worse than a plain one. In an existing product, use its fonts.
+A font that looks like the model's first guess is worse than a plain one. In an existing product, use its fonts.
 
 Good starting points: Geist first. DM Sans or SF Pro Display for body text. Excalifont for hand-drawn accents, never body text. Newsreader, EB Garamond or Libre Caslon Text when a serif is needed.
 
