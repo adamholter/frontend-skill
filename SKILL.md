@@ -72,7 +72,7 @@ Check each of these, plus every matching entry from past feedback, before finish
 - Too much at once. One decision per screen, the thing I came for first, details hidden until I want them.
 - A big table where a visual would read faster. Use icons for counts and states.
 - A flash of light theme on load. Read the system theme before first paint, and ship dark mode.
-- Decoration that shows nothing real, like illustrative lines, filler charts or poster graphics.
+- Decoration that shows nothing real, like illustrative lines, filler charts or poster graphics. Backgrounds and shapes built from the project's motif are fine.
 - Indicator lights or status dots.
 
 I like the Artificial Analysis style, pretty graphs on data pages, real images, and getting a few distinct directions to pick from.
