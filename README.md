@@ -1,46 +1,53 @@
 # Frontend skill
 
-An opinionated Codex skill for building product-specific interfaces without the usual AI design tells.
+An agent skill for building UI that reads your past design feedback first, so you never give the same note twice.
 
-It pushes agents to:
+[![A first draft getting fixed, one real design note at a time](demo/demo.gif)](https://github.com/adamholter/frontend-skill/releases/latest/download/frontend-skill-demo.mp4)
 
-- read the product and workflow before choosing a visual direction
-- use real assets when CSS decoration would be weaker
-- keep copy sparse and functional
-- avoid generic card grids, fake screenshots, neon glows, and filler UI
-- verify the user-facing route at desktop and mobile sizes
+[Watch the full 49 second demo](https://github.com/adamholter/frontend-skill/releases/latest/download/frontend-skill-demo.mp4)
 
-The skill includes focused references for asset integration, image-first design, shaders, visual taste, and frontend verification.
+## Set it up
 
-## Install
+Paste this into an agent that can run commands, like Claude Code or Codex.
 
-Codex:
-
-```sh
-git clone https://github.com/adamholter/frontend-skill.git ~/.codex/skills/frontend
+```
+Install the frontend skill from https://github.com/adamholter/frontend-skill and set it up for me. Clone it into your skills folder as "frontend" (~/.claude/skills/frontend for Claude Code, ~/.codex/skills/frontend for Codex). If that folder already exists, rename it to frontend.backup first. Then follow SETUP.md inside it to build my design feedback library from my own past chats, and tell me what you learned about my taste.
 ```
 
-Claude Code:
+## What it does
+
+- Before designing, your agent searches your own design notes by screen, topic and verdict. Anything you disliked or asked to remove becomes a requirement.
+- It checks the mistakes I correct most, like cut-off text, scroll boxes, sideways scroll on phones, overlapping buttons and extra Save buttons.
+- It keeps copy short, uses real images and keeps motion small.
+- It isn't done until screenshots at 1440, 1024, 768 and 390 wide pass.
+
+The defaults are my taste. Once your library has 30 notes, setup writes a `TASTE.md` that replaces my fonts and pet peeves with yours.
+
+## How setup works
+
+1. `scripts/collect.py` reads your Claude Code and Codex history on your machine and keeps messages that could be about design. You can add a ChatGPT export or your own notes.
+2. `scripts/extract.py` has Claude Code or Codex pull out each piece of feedback, using your own login.
+3. `scripts/add.py` keeps an entry only if the quote appears word for word in one of your messages.
+4. Your library is saved to `feedback/entries.jsonl`. Run setup again whenever you want to add newer chats.
+
+## Privacy and cost
+
+Collection runs on your machine and sends nothing. Extraction sends the filtered messages to the model behind your own Claude Code or Codex login and counts against that plan. API keys are hidden from it unless you pass `--use-api-key`. Git ignores `feedback/`, `TASTE.md` and `work/`, so pulling updates leaves your notes alone.
+
+## Search your notes
+
+```sh
+python3 scripts/find.py --surface web-app --sentiment dislike,remove
+python3 scripts/find.py --about "settings page save button"
+```
+
+## Install by hand
 
 ```sh
 git clone https://github.com/adamholter/frontend-skill.git ~/.claude/skills/frontend
 ```
 
-If that folder already exists, move or remove it first.
-
-## Files
-
-- `SKILL.md`: core frontend workflow and design rules
-- `agents/openai.yaml`: Codex display metadata
-- `references/asset-integration.md`: production asset integration
-- `references/image-first.md`: reference-image-led design workflow
-- `references/shaders.md`: when and how to use generative rendering
-- `references/taste.md`: opinionated visual defaults
-- `references/verification.md`: browser and screenshot QA
-
-## Notes
-
-This is an opinionated frontend skill. Adapt its defaults when the product or user calls for another direction.
+Use `~/.codex/skills/frontend` for Codex. Then ask your agent to follow `SETUP.md`. You need Python 3.9 or newer, and `zstd` if your Codex history is compressed.
 
 ## License
 

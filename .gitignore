@@ -1,0 +1,7 @@
+# your feedback never gets committed
+feedback/entries.jsonl
+feedback/state.json
+TASTE.md
+work/
+__pycache__/
+.DS_Store
